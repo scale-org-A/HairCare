@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "anvdmal.haircare";
+option java_outer_classname = "CalculateProto";
+
+service CalculateService {
+  rpc Calculate (CalculateGrpcRequest) returns (CalculateGrpcResponse) {}
+}
+
+message CalculateGrpcRequest {
+  int32 base_price = 1;
+  int32 base_duration = 2;
+  string hair_type = 3;
+  string hair_length = 4;
+  string hair_density = 5;
+}
+
+message CalculateGrpcResponse {
+  int32 price = 1;
+  int32 duration = 2;
+}

@@ -1,0 +1,87 @@
+type Query {
+  careService(id: ID!): CareServiceResponse
+  careServices(category: String, page: Int, size: Int): [CareServiceResponse!]!
+
+  calculate(input: CalculateInput!): CalculateResponse!
+
+  availableSlots(draftId: ID!, date: String!): [String!]!
+
+  appointment(id: ID!): AppointmentResponse
+  appointments(clientId: ID): [AppointmentResponse!]!
+}
+
+type Mutation {
+  register(input: RegisterInput!): RegisterResponse!
+  login(input: LoginInput!): LoginResponse!
+  logout(email: String): String!
+  createAppointment(input: AppointmentInput!): AppointmentResponse!
+  cancelAppointment(id: ID!): AppointmentResponse!
+}
+
+input RegisterInput {
+  name: String!
+  email: String!
+  password: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input AppointmentInput {
+  draftId: ID!
+  startTime: String!
+}
+
+input CalculateInput {
+  clientId: ID!
+  service: String!
+  hairType: String!
+  hairLength: String!
+  hairDensity: String!
+}
+
+type RegisterResponse {
+  id: ID!
+  email: String!
+  name: String!
+}
+
+type LoginResponse {
+  message: String!
+}
+
+type AppointmentResponse {
+  id: ID!
+  client: ClientResponse!
+  service: CareServiceResponse!
+  price: Int!
+  duration: Int!
+  startTime: String!
+  isActive: Boolean!
+  createdTime: String!
+}
+
+type CalculateResponse {
+  draftId: ID!
+  clientId: String!
+  service: String!
+  totalPrice: Int!
+  totalDuration: Int!
+}
+
+type CareServiceResponse {
+  id: ID
+  name: String!
+  category: String
+  description: String
+  basePrice: Int
+  baseDuration: Int
+}
+
+type ClientResponse {
+  id: ID
+  name: String
+  email: String!
+}
